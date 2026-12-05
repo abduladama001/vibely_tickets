@@ -1,0 +1,6 @@
+{
+  "name": "Vibely",
+  "description": "Event ticketing platform for Nigeria. Discover concerts, festivals, comedy, and tech meetups, pick your seats, and get instant QR passes.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": []
+}

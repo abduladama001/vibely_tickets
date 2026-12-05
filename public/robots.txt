@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /demo
+Allow: /explore
+Allow: /events/
+Allow: /roles
+Disallow: /api/
+Disallow: /staff/
+Disallow: /checkout/
+Disallow: /orders/
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Palms & Emerald — Sole Product Color Scheme */
+:root,
+:root[data-vibely-theme="palms"] {
+  --v-bg: #F7F5F0;
+  --v-bg-translucent: rgba(247, 245, 240, 0.92);
+  --v-surface: #FFFFFF;
+  --v-raised: #EFECE4;
+  --v-hairline: #DDD7C9;
+  --v-primary: #0A5C46;
+  --v-primary-hover: #074635;
+  --v-primary-ink: #FFFFFF;
+  --v-primary-glow: rgba(10, 92, 70, 0.22);
+  --v-accent: #0A5C46;
+  --v-price: #B45309;
+  --v-text: #14181F;
+  --v-muted: #5A6270;
+  --v-ticket-bg: #14181F;
+  --v-ticket-panel: rgba(31, 38, 49, 0.9);
+  --v-ticket-ink: #FFF4DF;
+  --v-ticket-muted: #B8B2A6;
+  --v-ticket-border: #333B4A;
+  --v-ticket-btn-bg: #FFF4DF;
+  --v-ticket-btn-ink: #14181F;
+  --v-hero-scrim-from: #0D1614;
+  --v-hero-text: #F7F5F0;
+  --v-hero-muted: #DCE4E0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--v-bg);
+    color: var(--v-text);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+    border-color: var(--v-primary);
+    box-shadow: 0 0 0 3px var(--v-primary-glow);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle fine film grain overlay for hero */
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+/* Crisp single-layer border highlight on hover/focus */
+.hibiscus-glow-hover {
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hibiscus-glow-hover:hover {
+  border-color: var(--v-primary);
+}
+
+.hibiscus-focus:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--v-primary-glow);
+}
+
+@keyframes seatPop {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.animate-seat-pop {
+  animation: seatPop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdownIn 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scroll reveal (compositor-only opacity + transform) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1), transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bidirectional card scroll melt-in & melt-out (GPU-only compositor properties) */
+.melt-card {
+  transition:
+    opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.melt-card[data-melt="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.melt-card[data-melt="below"] {
+  opacity: 0.14;
+  transform: translate3d(0, 16px, 0) scale(0.98);
+}
+
+.melt-card[data-melt="above"] {
+  opacity: 0.14;
+  transform: translate3d(0, -14px, 0) scale(0.98);
+}
+
+/* Subtle cursor spotlight on card grids (desktop fine pointer) */
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    320px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+    rgba(10, 92, 70, 0.55),
+    transparent 65%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-grid[data-active="true"] .spotlight-card::after,
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-seat-pop,
+  .animate-dropdown-in,
+  .hibiscus-glow-hover,
+  .scroll-reveal,
+  .melt-card {
+    animation: none !important;
+    transition: none !important;
+  }
+  .scroll-reveal,
+  .melt-card {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .spotlight-card::after {
+    display: none !important;
+  }
+}
+
+/* Print-friendly PDF stand-in: prints only the physical ticket stub(s) */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #14181F !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-ticket {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 680px !important;
+    margin: 0 auto 16px auto !important;
+    box-shadow: none !important;
+    border: 1px solid #d6cbb5 !important;
+    background: #FFF4DF !important;
+    color: #14181F !important;
+    page-break-inside: avoid;
+  }
+}
